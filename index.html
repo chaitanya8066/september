@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Beating Heart Slideshow</title>
+  <style>
+    /* Full-screen gradient background */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background: linear-gradient(to top, black, red);
+      font-family: 'Calibri', sans-serif;
+      color: white;
+    }
+
+    /* Full-screen canvas */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Responsive text */
+    .text-container {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 48px);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(18px, 4vw, 32px);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: clamp(14px, 3vw, 25px);
+      line-height: 1.5;
+      max-width: 90%;
+      margin: 10px auto;
+    }
+
+    u { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="text-container">
+    <h1 ><u>MANY MORE</u><br>HAPPY RETURNS OF THE DAY</h1>
+    <h2><u>Greetings</u></h2>
+    <p><b>Another year older, but still looking awesome! Happy Birthday</b></p>
+    <p>
+      Happy Birthday, my dear friend! I hope your special day is as amazing and fun as you are.<br>
+      You deserve all the happiness, laughter, and good vibes that life can bring.<br>
+      May this year be filled with unforgettable adventures, exciting opportunities,
+      and moments that make you smile from the heart.<br>
+      Thank you for always being there, for all the laughs, support, and crazy memories we share.<br>
+      I’m truly grateful to have someone like you in my life — a friend who makes every day brighter and every memory more special.<br>
+      May your journey ahead be blessed with love, success, and endless joy. Here’s to celebrating not just your birthday, but the wonderful person you are.<br>
+      Finally, enjoy your memorable day.
+    </p>
+  </div>
+
+  <canvas id="board2"></canvas>
+
+  <script>
+    const canvas2 = document.getElementById("board2");
+    const ctx2 = canvas2.getContext("2d");
+
+    // Make canvas full-screen dynamically
+    function resizeCanvas() {
+      canvas2.width = window.innerWidth;
+      canvas2.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let scale = 0.5; // starting scale
+    let growing = true;
+
+    // Array of placeholder images (replace with your own)
+    const images = [
+      'photo.jpg',
+      'photo2.jpg',
+      'photo3.jpg'
+    ];
+    let currentIndex = 0;
+    let img = new Image();
+    img.src = images[currentIndex];
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % images.length;
+      img.src = images[currentIndex];
+    }, 5000);
+
+    function drawHeart() {
+      ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+
+      ctx2.save();
+      // Center heart in the canvas
+      ctx2.translate(canvas2.width / 2, canvas2.height / 2);
+      ctx2.scale(scale, scale);
+
+      const heartHeight = 400;
+      const heartWidth = 600;
+
+      ctx2.beginPath();
+      ctx2.moveTo(0, heartHeight);
+      ctx2.bezierCurveTo(-heartWidth, -150, -400, -850, 0, -450);
+      ctx2.bezierCurveTo(400, -850, heartWidth, -150, 0, heartHeight);
+      ctx2.closePath();
+      ctx2.clip();
+
+      if (img.complete) {
+        const imgWidth = 800;
+        const imgHeight = (865 / 524) * imgWidth;
+        ctx2.drawImage(img, -imgWidth / 2, -imgHeight / 2, imgWidth, imgHeight);
+      }
+
+      ctx2.restore();
+
+      // Heart beating effect
+      if (growing) {
+        scale += 0.005;
+        if (scale >= 0.65) growing = false;
+      } else {
+        scale -= 0.005;
+        if (scale <= 0.5) growing = true;
+      }
+
+      requestAnimationFrame(drawHeart);
+    }
+
+    img.onload = () => drawHeart();
+  </script>
+
+</body>
+</html>
